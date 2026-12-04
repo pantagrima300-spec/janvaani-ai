@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-ink: #1b2430;
+  --color-navy: #17375e;
+  --color-navy-dark: #0f2744;
+  --color-saffron: #d9731a;
+  --color-line: #dde2e9;
+  --color-paper: #f3f5f8;
+  --color-muted: #566274; /* 6.3:1 on white; use for secondary text instead of slate-400/500 */
+  /* Data colours: sentiment uses red/grey/green that also differ in lightness, and charts add labels, not colour alone */
+  --color-neg: #b42318;
+  --color-neu: #7b8798;
+  --color-pos: #1b7f5c;
+  --color-accent: #2b5ea7;
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

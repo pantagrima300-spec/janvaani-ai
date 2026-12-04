@@ -1,0 +1,24 @@
+.env
+*.db
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.next/
+.pytest_cache/
+
+# Deployment secrets and artefacts: never commit
+.env.*
+!.env.example
+!.env.production.example
+backups/
+deploy/certs/
+*.pem
+*.key
+
+# Local tooling and private documents
+desktop.ini
+.next/
+*.tsbuildinfo
+.env.devdb
+JanVaani AI System Architecture*.pdf
