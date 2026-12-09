@@ -163,3 +163,13 @@ hashing embeddings and `LLM_PROVIDER=none` (no Ollama/Gemini). The Audit page UI
 - [ ] Known limits accepted: per-process login throttling, no MFA, token in sessionStorage with no revocation, CSP allows inline scripts, unvalidated sentiment/priority/gazetteer thresholds (`PROJECT_STATUS.md`).
 - [ ] Data-handling decision recorded for any external LLM. Hindi lexicon and department names reviewed by a native speaker / the department.
 - [ ] An owner named for patching base images and dependencies (`npm audit`, Python pins).
+
+## Vercel (experimental, untested)
+
+`backend/index.py` re-exports the FastAPI app for Vercel's Python runtime. Create two Vercel projects from this repo:
+`frontend` (Root Directory `frontend`, preset Next.js, env `BACKEND_URL` = the backend project's origin) and `backend`
+(Root Directory `backend`, env vars as in `.env.production.example` plus `DATABASE_URL` and `CORS_ORIGINS`).
+Run `alembic upgrade head` and `python -m app.cli create-user --role super_admin ...` from your own machine against a new,
+empty database. **Not verified on Vercel:** build/runtime behaviour, Python version, function time limits versus LLM calls,
+per-instance (in-memory) login throttling, and upload/ingestion on a read-only filesystem. The reference deployment remains
+Docker Compose + nginx + PostgreSQL.
